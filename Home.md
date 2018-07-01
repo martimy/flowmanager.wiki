@@ -9,5 +9,5 @@ Here are some quick notes about using the app:
 * The Messages page shows the last 25 messages and notification received by the app (Packet_In and some error messages).
 * The About page shows the License notices.
  
-![](http://adhocnode.com/wp-admin/upload.php?item=1037)
+![imagw](http://adhocnode.com/wp-admin/upload.php?item=1037)
  
