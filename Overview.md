@@ -9,6 +9,6 @@ Here are some quick notes about using the app:
 * The Messages page shows the last 25 messages and notification received by the app (Packet_In and some error messages).
 * The About page shows the License notices.
  
-# Components
+## Components
 ![Components](http://adhocnode.com/wp-content/uploads/2018/06/FlowManager.png)
  
