@@ -14,6 +14,6 @@ Here are some quick notes about using the app:
 ![Components](http://adhocnode.com/wp-content/uploads/2018/06/FlowManager.png)
 
 ## Recommended Usage
-This application is recommended for use in lab environment similar to the one described in this [post](http://adhocnode.com/building-openflow-lab/).
+This application is recommended for use in a lab environment similar to the one described in this [post](http://adhocnode.com/building-openflow-lab/).
 
 
