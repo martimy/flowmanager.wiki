@@ -15,7 +15,7 @@ Here we will use FlowManager to implement a simple layer 2 switch. The first ste
 In our implementation of the switch, the table-miss entry includes the following:
 * Match Fields: ANY
 * Instructions: 
-\t* Apply Actions: OUTPUT = CONTROLLER, OUTPUT = FLOOD
+   * Apply Actions: OUTPUT = CONTROLLER, OUTPUT = FLOOD
 * Priority: 0
 
 Test the behavior of the switch before and after adding the table miss entry by pinging between two hosts. Ping will be successful after adding the entry (because the table-miss entry allows the switch to act as a hub). Also, you will see the packet and byte count of the entry increasing after each ping. 
