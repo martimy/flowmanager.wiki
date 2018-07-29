@@ -25,9 +25,9 @@ Note the source and destination MAC addresses and the ingress port of the incomi
 
 To tell the switch who to forward future packets of the same parameters, add a flow entry that includes the following fields:
 * Match Fields:
-* eth_src = <<Source MAC address of the incoming packet>>
-* eth_dst = <<Destination MAC address of the incoming packet>>
-* in_port = <<ingress port of the packet>>
+* eth_src = \<Source MAC address of the incoming packet>
+* eth_dst = \<Destination MAC address of the incoming packet>
+* in_port = \<ingress port of the packet>
 * Instructions: 
 ** Apply Actions: OUTPUT = <the port number of the destination host>
 * Priority: 100 
