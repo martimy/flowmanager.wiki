@@ -29,7 +29,7 @@ To tell the switch who to forward future packets of the same parameters, add a f
     * eth_dst = \<Destination MAC address of the incoming packet>
     * in_port = \<ingress port of the packet>
 * Instructions: 
-    * Apply Actions: OUTPUT = <the port number of the destination host>
+    * Apply Actions: OUTPUT = \<the port number of the destination host>
 * Priority: 100 
 
 After you add the flow entry (entries) to the table, any ingress packet whose destination MAC address is found in the Match field of newly added entries will be forwarding to the port designated in that entry. The higher priority level will ensure that these entries are matched before the table miss entry. Eventually no Packet_In messages are received by the application if all destinations are known to the switch.
