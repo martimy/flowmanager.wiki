@@ -1,6 +1,6 @@
-To implement the hub, the controller must insert an OpenFlow entry into the OpenFlow switch to tell the switch to forward copies of any incoming packet to all ports of the switch except the port from which the packet came. 
+To implement a hub using the FlowManager, the controller must insert an OpenFlow entry into the OpenFlow switch to tell the switch to forward copies of any incoming packet to all ports of the switch except the port from which the packet came. 
 
-To proceed, you will need an OpenFlow switch and two or more hosts connected to it.
+To proceed, the FlowManager must be running in an environment that include an OpenFlow switch and two or more hosts connected to it.
 
 # Adding a Flow Entry
 Use the FLowManager’s Flow Control page to add the following flow entry
