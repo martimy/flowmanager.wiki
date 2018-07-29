@@ -25,11 +25,11 @@ Note the source and destination MAC addresses and the ingress port of the incomi
 
 To tell the switch who to forward future packets of the same parameters, add a flow entry that includes the following fields:
 * Match Fields:
-* eth_src = \<Source MAC address of the incoming packet>
-* eth_dst = \<Destination MAC address of the incoming packet>
-* in_port = \<ingress port of the packet>
+    * eth_src = \<Source MAC address of the incoming packet>
+    * eth_dst = \<Destination MAC address of the incoming packet>
+    * in_port = \<ingress port of the packet>
 * Instructions: 
-** Apply Actions: OUTPUT = <the port number of the destination host>
+    * Apply Actions: OUTPUT = <the port number of the destination host>
 * Priority: 100 
 
 After you add the flow entry (entries) to the table, any ingress packet whose destination MAC address is found in the Match field of newly added entries will be forwarding to the port designated in that entry. The higher priority level will ensure that these entries are matched before the table miss entry. Eventually no Packet_In messages are received by the application if all destinations are known to the switch.
@@ -43,7 +43,7 @@ Since multicast MAC address ranges are known, the controller may insert flow ent
 Add the following flow entry to flood packets whose source address is broadcast (Note that the switch interprets lack of instructions in a flow entry as an instruction to drop packets):
 * Match Fields: eth_src = ff:ff:ff:ff:ff:ff
 * Instructions:
-** Apply Actions: OUTPUT = FLOOD
+    * Apply Actions: OUTPUT = FLOOD
 * Priority: 100
 
 # Conclusion
