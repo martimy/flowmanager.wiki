@@ -7,7 +7,7 @@ Use the FLowManager’s Flow Control page to add the following flow entry
 * Switch ID: <switch id>
 * Match Fields: ANY
 * Instructions:
-** Apply Actions: OUTPUT = FLOOD
+    * Apply Actions: OUTPUT = FLOOD
 
 You will notice that there are many other fields in the flow form. Simply leave all but the above fields blank for now and add the flow. Verify the that flow entry has been added correctly by visiting the Flows’ page and confirming that the added flow appears in the flow table.
 
