@@ -8,6 +8,7 @@ In the next sections, you will implement a switch using the FlowManager.
 
 # Adding a Table-Miss Entry
 When a packet arrives at the Openflow switch, the packet header fields are matched against current flow table entries. If a matching entry is found, the switch applies the set of instructions associated with the matching flow entry and updates its counters. If no match is found, the switch will follow a default behaviour, which may require dropping the packet.
+
 A table-miss entry (introduced in OFv1.3) is a required entry that specifies a set of instructions to be performed when no other match is found for an incoming packet. The table-miss flow entry uses standard OpenFlow instructions and actions to process packets. Example of these actions include: dropping the packet, sending the packet out on all interfaces, or forwarding the packet to the controller. The table-miss flow entry is simply an entry that has all wildcard (ANY) match fields, and the lowest priority flow entry in the table.
 
 Here we will use FlowManager to implement a simple layer 2 switch. The first step in this implementation is to add a table miss entry that floods any incoming packet to all, non-ingress, ports and forwards a copy of it to the controller.
@@ -21,11 +22,12 @@ Test the behavior of the switch before and after adding the table miss entry by 
 
 In the messages view of the FlowManager, you will see the Packet_In messages coming to the application.
 Note the source and destination MAC addresses and the ingress port of the incoming packets. This packet is flooded because the switch does not know the specific port to which the packet is forwarded.
+
 To tell the switch who to forward future packets of the same parameters, add a flow entry that includes the following fields:
 * Match Fields:
-** eth_src = <Source MAC address of the incoming packet>
-** eth_dst = <Destination MAC address of the incoming packet>
-** in_port = <ingress port of the packet> 
+* eth_src = <<Source MAC address of the incoming packet>>
+* eth_dst = <<Destination MAC address of the incoming packet>>
+* in_port = <<ingress port of the packet>>
 * Instructions: 
 ** Apply Actions: OUTPUT = <the port number of the destination host>
 * Priority: 100 
@@ -35,7 +37,8 @@ After you add the flow entry (entries) to the table, any ingress packet whose de
 Note that this process resembles a network administrator configuring the MAC table manually by know the MAC address of each host and to which switch port it is connected.
 
 # Flooding Multicast and Broadcast Packets
-Multicast and broadcast packets do not match any of the flow entries that are inserted in the flow table; therefore, the packets match only the table miss entry and they will be sent to the controller. Sending these packets repeatedly to the controller burdens the controller without any benefits. To prevent that from happening, you have to add flow entries for packets that has multicast destination addresses to flood these packets without sending them to the controller. 
+Multicast and broadcast packets do not match any of the flow entries that are inserted in the flow table; therefore, the packets match only the table miss entry and they will be sent to the controller. Sending these packets repeatedly to the controller burdens the controller without any benefits. To prevent that from happening, you have to add flow entries for packets that has multicast destination addresses to flood these packets without sending them to the controller.
+
 Since multicast MAC address ranges are known, the controller may insert flow entries in advance (i.e. proactively). These flows will either forward the multicast packets or drop them, depending on the type of multicast. Here is one example: 
 Add the following flow entry to flood packets whose source address is broadcast (Note that the switch interprets lack of instructions in a flow entry as an instruction to drop packets):
 * Match Fields: eth_src = ff:ff:ff:ff:ff:ff
