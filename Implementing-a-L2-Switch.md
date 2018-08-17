@@ -21,7 +21,7 @@ In our implementation of the switch, the table-miss entry includes the following
 Test the behavior of the switch before and after adding the table miss entry by pinging between two hosts. Ping will be successful after adding the entry (because the table-miss entry allows the switch to act as a hub). Also, you will see the packet and byte count of the entry increasing after each ping. 
 
 In the messages view of the FlowManager, you will see the Packet_In messages coming to the application.
-Note the source and destination MAC addresses and the ingress port of the incoming packets. This packet is flooded because the switch does not know the specific port to which the packet is forwarded.
+Note the source and destination MAC addresses and the ingress port of the incoming packets. This packet is flooded because the switch does not know the specific port to which the packet should be forwarded.
 
 To tell the switch who to forward future packets of the same parameters, add a flow entry that includes the following fields:
 * Match Fields:
