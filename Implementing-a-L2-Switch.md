@@ -40,8 +40,8 @@ Note that this process resembles a network administrator configuring the MAC tab
 Multicast and broadcast packets do not match any of the flow entries that are inserted in the flow table; therefore, the packets match only the table miss entry and they will be sent to the controller. Sending these packets repeatedly to the controller burdens the controller without any benefits. To prevent that from happening, you have to add flow entries for packets that has multicast destination addresses to flood these packets without sending them to the controller.
 
 Since multicast MAC address ranges are known, the controller may insert flow entries in advance (i.e. proactively). These flows will either forward the multicast packets or drop them, depending on the type of multicast. Here is one example: 
-Add the following flow entry to flood packets whose source address is broadcast (Note that the switch interprets lack of instructions in a flow entry as an instruction to drop packets):
-* Match Fields: eth_src = ff:ff:ff:ff:ff:ff
+Add the following flow entry to flood packets whose destination address is broadcast:
+* Match Fields: eth_dst = ff:ff:ff:ff:ff:ff
 * Instructions:
     * Apply Actions: OUTPUT = FLOOD
 * Priority: 100
@@ -49,6 +49,6 @@ Add the following flow entry to flood packets whose source address is broadcast 
 # Conclusion
 Although this switch implementation works by embedding the MAC table in the flow table, a few issues arise:
 * The administrator must enter all these flow entries manually, which is impractical for a production network. 
-* There must be a flow entry for every pair of communicating hosts. This means for N number of hosts, there will be the need for N^2/2 flow entries. As the number of host increases, the flow table size grows exponentially. 
+* There must be a flow entry for every pair of communicating hosts. This means for N number of hosts, there will be the need for N^2/2 flow entries. As the number of hosts increases, the flow table size grows exponentially. 
 * If a host is moved from one port to another, the packets originated from the host or destined to it will not match any existing flow entry except the table-miss entry, which means they must be flooded.
 
