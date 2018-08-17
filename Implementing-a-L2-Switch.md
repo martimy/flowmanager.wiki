@@ -23,7 +23,7 @@ Test the behavior of the switch before and after adding the table miss entry by 
 In the messages view of the FlowManager, you will see the Packet_In messages coming to the application.
 Note the source and destination MAC addresses and the ingress port of the incoming packets. This packet is flooded because the switch does not know the specific port to which the packet should be forwarded.
 
-To tell the switch who to forward future packets of the same parameters, add a flow entry that includes the following fields:
+To tell the switch how to forward future packets of the same parameters, add a flow entry that includes the following fields:
 * Match Fields:
     * eth_src = \<Source MAC address of the incoming packet>
     * eth_dst = \<Destination MAC address of the incoming packet>
