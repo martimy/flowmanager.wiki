@@ -34,7 +34,7 @@ To tell the switch how to forward future packets of the same parameters, add a f
 
 After you add the flow entry (entries) to the table, any ingress packet whose destination MAC address is found in the Match field of newly added entries will be forwarding to the port designated in that entry. The higher priority level will ensure that these entries are matched before the table miss entry. Eventually no Packet_In messages are received by the application if all destinations are known to the switch.
  
-Note that this process resembles a network administrator configuring the MAC table manually by know the MAC address of each host and to which switch port it is connected.
+Note that this process resembles a network administrator configuring the MAC table manually by knowing the MAC address of each host and to which switch port it is connected.
 
 # Flooding Multicast and Broadcast Packets
 Multicast and broadcast packets do not match any of the flow entries that are inserted in the flow table; therefore, the packets match only the table miss entry and they will be sent to the controller. Sending these packets repeatedly to the controller burdens the controller without any benefits. To prevent that from happening, you have to add flow entries for packets that has multicast destination addresses to flood these packets without sending them to the controller.
