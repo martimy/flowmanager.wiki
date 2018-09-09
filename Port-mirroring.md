@@ -16,7 +16,7 @@ The second entry will do the opposite:
   * Apply Actions: OUTPUT = 1, OUTPUT = 3
 * Priority: 100
  
-Finally, we need to drop any traffic comping from port 3:
+Finally, we need to drop any traffic coming from port 3:
 * Match Fields:
   * in_port = 3
 * Instructions:
