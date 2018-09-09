@@ -4,9 +4,9 @@ Port mirroring can be easily implemented using the FlowManager in just few flow 
 
 Using the FlowManager, create these flow entries:
 * Match Fields:
-** in_port = 1
+  * in_port = 1
 * Instructions:
-** Apply Actions: OUTPUT = 2, OUTPUT = 3
+  * Apply Actions: OUTPUT = 2, OUTPUT = 3
 * Priority: 100
 
 
